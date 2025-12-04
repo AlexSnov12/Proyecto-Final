@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: registro-evento
+    env: php
+    buildCommand: ""
+    startCommand: php -S 0.0.0.0:$PORT
+    envVars:
+      - key: MYSQLHOST
+        fromDatabase:
+          name: evento-mysql
+          property: host
+      - key: MYSQLPORT
+        fromDatabase:
+          name: evento-mysql
+          property: port
+      - key: MYSQLUSER
+        fromDatabase:
+          name: evento-mysql
+          property: user
+      - key: MYSQLPASSWORD
+        fromDatabase:
+          name: evento-mysql
+          property: password
+      - key: MYSQLDATABASE
+        fromDatabase:
+          name: evento-mysql
+          property: database
+
+databases:
+  - name: evento-mysql
+    plan: free
+    databaseName: evento_db
+    user: evento_user

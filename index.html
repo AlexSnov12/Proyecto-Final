@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro para el Evento</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-calendar-alt"></i> Lista de Registro para el Evento</h1>
+            <p class="subtitle">Registra tu participación y obtén tu folio único</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Formulario de Registro -->
+            <section class="form-section">
+                <h2><i class="fas fa-user-plus"></i> Nuevo Registro</h2>
+                <form id="registroForm" class="form">
+                    <div class="form-group">
+                        <label for="nombre"><i class="fas fa-user"></i> Nombre Completo *</label>
+                        <input type="text" id="nombre" name="nombre" required 
+                               placeholder="Ej: Juan Pérez García" maxlength="100">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telefono"><i class="fas fa-phone"></i> Número de Teléfono *</label>
+                        <input type="tel" id="telefono" name="telefono" required 
+                               placeholder="Ej: 5512345678" pattern="[0-9]{10}" 
+                               title="10 dígitos sin espacios ni guiones">
+                        <small>Formato: 10 dígitos sin espacios</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Correo Electrónico</label>
+                        <input type="email" id="email" name="email" 
+                               placeholder="Ej: juan@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="asistentes"><i class="fas fa-users"></i> Número de Asistentes</label>
+                        <input type="number" id="asistentes" name="asistentes" 
+                               min="1" max="10" value="1">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-check-circle"></i> Registrar
+                    </button>
+                </form>
+                
+                <div id="resultadoRegistro" class="resultado"></div>
+            </section>
+
+            <!-- Gestión de Registros -->
+            <section class="manage-section">
+                <h2><i class="fas fa-tools"></i> Gestionar Registro</h2>
+                
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="buscar">Buscar Registro</button>
+                    <button class="tab-btn" data-tab="modificar">Modificar Registro</button>
+                    <button class="tab-btn" data-tab="eliminar">Eliminar Registro</button>
+                </div>
+                
+                <!-- Buscar Registro -->
+                <div class="tab-content active" id="buscar">
+                    <form id="buscarForm" class="form">
+                        <div class="form-group">
+                            <label for="folioBuscar"><i class="fas fa-file-alt"></i> Folio de Registro</label>
+                            <input type="text" id="folioBuscar" name="folio" required 
+                                   placeholder="Ej: EVT-123456">
+                        </div>
+                        <button type="submit" class="btn btn-secondary">
+                            <i class="fas fa-search"></i> Buscar Registro
+                        </button>
+                    </form>
+                    <div id="resultadoBusqueda" class="resultado"></div>
+                </div>
+                
+                <!-- Modificar Registro -->
+                <div class="tab-content" id="modificar">
+                    <form id="modificarForm" class="form">
+                        <div class="form-group">
+                            <label for="folioModificar"><i class="fas fa-file-alt"></i> Folio de Registro</label>
+                            <input type="text" id="folioModificar" name="folio" required 
+                                   placeholder="Ej: EVT-123456">
+                        </div>
+                        <div class="form-group">
+                            <label for="nuevoNombre"><i class="fas fa-user"></i> Nuevo Nombre</label>
+                            <input type="text" id="nuevoNombre" name="nombre" 
+                                   placeholder="Dejar en blanco si no cambia">
+                        </div>
+                        <div class="form-group">
+                            <label for="nuevoTelefono"><i class="fas fa-phone"></i> Nuevo Teléfono</label>
+                            <input type="tel" id="nuevoTelefono" name="telefono" 
+                                   placeholder="Dejar en blanco si no cambia">
+                        </div>
+                        <button type="submit" class="btn btn-warning">
+                            <i class="fas fa-edit"></i> Actualizar Registro
+                        </button>
+                    </form>
+                    <div id="resultadoModificacion" class="resultado"></div>
+                </div>
+                
+                <!-- Eliminar Registro -->
+                <div class="tab-content" id="eliminar">
+                    <form id="eliminarForm" class="form">
+                        <div class="form-group">
+                            <label for="folioEliminar"><i class="fas fa-file-alt"></i> Folio de Registro</label>
+                            <input type="text" id="folioEliminar" name="folio" required 
+                                   placeholder="Ej: EVT-123456">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmarFolio"><i class="fas fa-exclamation-triangle"></i> Confirmar Folio</label>
+                            <input type="text" id="confirmarFolio" name="confirmarFolio" required 
+                                   placeholder="Escribir nuevamente el folio">
+                        </div>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash-alt"></i> Eliminar Registro
+                        </button>
+                    </form>
+                    <div id="resultadoEliminacion" class="resultado"></div>
+                </div>
+            </section>
+
+            <!-- Lista de Registros -->
+            <section class="list-section">
+                <h2><i class="fas fa-list"></i> Registros Recientes</h2>
+                <div class="controls">
+                    <button id="refrescarLista" class="btn btn-info">
+                        <i class="fas fa-sync-alt"></i> Refrescar Lista
+                    </button>
+                    <span id="totalRegistros" class="badge">Cargando...</span>
+                </div>
+                <div id="listaRegistros" class="lista-registros">
+                    <p class="loading"><i class="fas fa-spinner fa-spin"></i> Cargando registros...</p>
+                </div>
+            </section>
+        </div>
+
+        <footer class="footer">
+            <p><i class="fas fa-info-circle"></i> Sistema de Registro para Evento | 
+               Todos los registros son verificados</p>
+            <p class="footer-note">Guarda tu folio para gestionar tu registro después</p>
+        </footer>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>

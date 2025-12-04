@@ -1,0 +1,9 @@
+{
+  "name": "registro-evento",
+  "version": "1.0.0",
+  "description": "Sistema de registro para evento",
+  "scripts": {
+    "start": "php -S 0.0.0.0:${PORT:-8000}"
+  },
+  "dependencies": {}
+}
