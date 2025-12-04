@@ -1,10 +1,12 @@
 services:
   - type: web
     name: registro-evento
-    env: php
+    runtime: php
     buildCommand: ""
-    startCommand: php -S 0.0.0.0:$PORT
+    startCommand: php -S 0.0.0.0:$PORT index.html
     envVars:
+      - key: PHP_VERSION
+        value: 8.2
       - key: MYSQLHOST
         fromDatabase:
           name: evento-mysql

@@ -2,8 +2,11 @@
   "name": "registro-evento",
   "version": "1.0.0",
   "description": "Sistema de registro para evento",
-  "scripts": {
-    "start": "php -S 0.0.0.0:${PORT:-8000}"
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
   },
-  "dependencies": {}
+  "scripts": {
+    "start": "echo 'PHP application - use PHP built-in server' && php -v"
+  }
 }
