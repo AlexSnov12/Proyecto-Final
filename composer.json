@@ -1,15 +1,7 @@
 {
   "name": "alexsnov12/proyecto-final",
-  "description": "Sistema de registro CRUD para eventos",
   "type": "project",
   "require": {
     "php": ">=8.0"
-  },
-  "license": "MIT",
-  "authors": [
-    {
-      "name": "Alex",
-      "email": "tu-email@ejemplo.com"
-    }
-  ]
+  }
 }
